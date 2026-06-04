@@ -1,0 +1,21 @@
+<library path="j1_controllers">
+  <class name="j1_controllers/J1SystemController" 
+         type="j1_controllers::J1SystemController" 
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      J1 System Controller with parallel ankle kinematics (deprecated).
+      Handles inverse/forward kinematics and impedance control for ankle motors.
+      Use J1WholeBodyController for full 29-DOF control.
+    </description>
+  </class>
+  
+  <class name="j1_controllers/J1WholeBodyController" 
+         type="j1_controllers::J1WholeBodyController" 
+         base_class_type="controller_interface::ControllerInterface">
+    <description>
+      J1 Whole Body Controller for 29-DOF humanoid robot.
+      Supports 3 parallel mechanisms (waist + 2 ankles) with IK/FK.
+      Direct forwarding for remaining 25 joints.
+    </description>
+  </class>
+</library>

@@ -1,0 +1,74 @@
+# J1 训练时 legged_gym 的 DOF 顺序 (基于 j1_mimic_distill_config.py 中 dof_err_w /
+# action_std 的分段): L_leg(6) + R_leg(6) + Waist(3) + L_arm(7) + R_arm(7) = 29
+#
+# 以及每个关节的 default_dof_pos (default_joint_angles)，保持与 policy 相同顺序。
+# 用户修改训练 config 时请同步修改此文件。
+
+joint_order_policy:
+  # Left leg (6)
+  - left_hip_pitch_joint
+  - left_hip_roll_joint
+  - left_hip_yaw_joint
+  - left_knee_joint
+  - left_ankle_pitch_joint
+  - left_ankle_roll_joint
+  # Right leg (6)
+  - right_hip_pitch_joint
+  - right_hip_roll_joint
+  - right_hip_yaw_joint
+  - right_knee_joint
+  - right_ankle_pitch_joint
+  - right_ankle_roll_joint
+  # Waist (3)
+  - waist_yaw_joint
+  - waist_pitch_joint
+  - waist_roll_joint
+  # Left arm (7): shoulder pitch/roll/yaw, elbow, wrist roll/pitch/yaw
+  - left_shoulder_pitch_joint
+  - left_shoulder_roll_joint
+  - left_shoulder_yaw_joint
+  - left_elbow_joint
+  - left_wrist_roll_joint
+  - left_wrist_pitch_joint
+  - left_wrist_yaw_joint
+  # Right arm (7)
+  - right_shoulder_pitch_joint
+  - right_shoulder_roll_joint
+  - right_shoulder_yaw_joint
+  - right_elbow_joint
+  - right_wrist_roll_joint
+  - right_wrist_pitch_joint
+  - right_wrist_yaw_joint
+
+# 训练时的默认姿态 (弧度)，来自 J1MimicPrivCfg.init_state.default_joint_angles
+# 顺序必须严格对应 joint_order_policy
+default_dof_pos:
+  left_hip_pitch_joint:        -0.2
+  left_hip_roll_joint:          0.0
+  left_hip_yaw_joint:           0.0
+  left_knee_joint:              0.4
+  left_ankle_pitch_joint:      -0.2
+  left_ankle_roll_joint:        0.0
+  right_hip_pitch_joint:       -0.2
+  right_hip_roll_joint:         0.0
+  right_hip_yaw_joint:          0.0
+  right_knee_joint:             0.4
+  right_ankle_pitch_joint:     -0.2
+  right_ankle_roll_joint:       0.0
+  waist_yaw_joint:              0.0
+  waist_pitch_joint:            0.0
+  waist_roll_joint:             0.0
+  left_shoulder_pitch_joint:    0.0
+  left_shoulder_roll_joint:     0.4
+  left_shoulder_yaw_joint:      0.0
+  left_elbow_joint:             1.2
+  left_wrist_roll_joint:        0.0
+  left_wrist_pitch_joint:       0.0
+  left_wrist_yaw_joint:         0.0
+  right_shoulder_pitch_joint:   0.0
+  right_shoulder_roll_joint:   -0.4
+  right_shoulder_yaw_joint:     0.0
+  right_elbow_joint:            1.2
+  right_wrist_roll_joint:       0.0
+  right_wrist_pitch_joint:      0.0
+  right_wrist_yaw_joint:        0.0

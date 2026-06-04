@@ -1,0 +1,12 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # 1000Hz 控制循环
+
+    j1_whole_body_controller:
+      type: j1_controllers/J1WholeBodyController
+
+j1_whole_body_controller:
+  ros__parameters:
+    # 阻抗控制参数
+    kp: 40.0  # 位置刚度
+    kd: 1.0   # 速度阻尼

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<library path="j1_hardware_interface">
+  <class name="j1_hardware_interface/TopicBasedHardwareInterface"
+         type="j1_hardware_interface::TopicBasedHardwareInterface"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Topic-based hardware interface for J1 humanoid robot.
+      Publishes 5-parameter impedance control commands (position, velocity, effort, kp, kd)
+      and subscribes to joint states from MuJoCo simulator.
+    </description>
+  </class>
+</library>

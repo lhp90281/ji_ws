@@ -1,0 +1,28 @@
+mujoco_simulator:
+  # Path to J1 humanoid MJCF model file
+  modelFile: "mjcf/ieir_j1_humanoid.xml"
+  
+  # 仿真时间步长 (单位: 秒) - 控制物理仿真精度
+  timestep: 0.001
+  
+  # ROS话题发布频率 (单位: Hz) - 模拟真实机器人通信频率
+  # 设置为 0 或不设置则与仿真频率相同
+  publish_rate: 200
+  
+  # 控制指令话题 - 订阅 JointCommand 消息 
+  jointCommandsTopic: "/ctrl/effort"
+  
+  # 关节状态话题 - 发布 JointState 消息
+  jointStateTopic: "/mujoco/joint_states"
+
+  # IMU话题 - 发布 base 四元数 + 角速度 + 线加速度 (用于RL策略节点)
+  imuTopic: "/imu"
+
+  unPauseService: "/unpause_physics"
+  # initPauseFlag=true：MuJoCo 启动时暂停，机器人挂在 keyframe。
+  # 控制链路 (MuJoCo -> HW -> WBC -> policy) 整条启动齐全后，
+  # policy_node 会主动 call /unpause_physics 开始物理仿真，
+  # 确保没有"控制器尚未加载、机器人在自由落体"的窗口。
+  initPauseFlag: true
+  modelTableFlag: true
+

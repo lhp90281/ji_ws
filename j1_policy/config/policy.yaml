@@ -1,0 +1,43 @@
+# J1 Policy 推理节点参数
+# 对齐 legged_gym 配置文件 j1_mimic_distill_config.py (J1MimicStuCfg)
+
+j1_policy_node:
+  ros__parameters:
+    # ONNX checkpoint 绝对路径
+    # 由 TWIST2 to_onnx.sh 从 model_2400.pt 导出，请放在此位置 (或改成你的路径)
+    ckpt_path: "/root/j1_ros2_ws/model_2400.onnx"
+    device: "cpu"                   # "cuda" 时需要 onnxruntime-gpu
+
+    # 频率：dt=0.002 × decimation=10 = 50 Hz
+    policy_rate_hz: 50.0
+
+    # obs / action 结构 (J1MimicStuCfg)
+    num_dof: 29
+    n_mimic_obs: 35                 # tar_motion_steps=[1] × (6 + 29) = 35
+    history_len: 10
+
+    # action 后处理 (J1MimicPrivCfg.control / normalization)
+    # clip_actions=5.0 / action_scale=0.5 -> 训练时对 raw action 的有效 clip 是 10 (legged_robot.py:132)
+    action_scale: 0.5
+    action_clip: 10.0
+
+    # obs scales (TWIST2 范式)
+    ang_vel_scale: 0.25
+    dof_vel_scale: 0.05
+
+    # ankle 在 policy 顺序里的索引 (L_leg [0..5] -> ankle_pitch=4, ankle_roll=5;
+    # R_leg [6..11] -> ankle_pitch=10, ankle_roll=11)
+    ankle_indices: [4, 5, 10, 11]
+
+    # Warmup: 前 N 步不往外发 desired_joint_states，给历史缓冲预热
+    warmup_steps: 10
+
+    # true = 一定要收到 /motion_cmd 才开始推理
+    # false = 未收到时用默认 stand (0,0,1.0,0,0,0, default_dof_pos) 维持
+    require_motion_cmd: false
+
+    # 话题
+    joint_states_topic: "/joint_states"
+    imu_topic: "/imu"
+    motion_cmd_topic: "/motion_cmd"
+    desired_joint_states_topic: "/desired_joint_states"
